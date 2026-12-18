@@ -302,7 +302,7 @@ public class SettingsPopupUI : MonoBehaviour
                 if (SaveManager.Instance.LastSavedDay > 0)
                 {
                     string nightSave = 
-                        CommonDataLoader.Instance.LoadIngameData(INGAME_SAVE_BLOCKED_AT_NIGHT_STATE);
+                        CommonDataLoader.Instance.LoadIngameData(INGAME_SAVE_BLOCKED_AT_NIGHT_CONTINUE_STATE);
 
                     string nightSaveChange = 
                         nightSave.Replace($"[{NUMBER}]", 

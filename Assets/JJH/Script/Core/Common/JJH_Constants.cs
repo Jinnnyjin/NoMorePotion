@@ -134,6 +134,7 @@ public static class JJH_Constants
     public const string INGAME_SALVAGE_NOT_ENOUGH = "SalvageNotEnough";
     public const string INGAME_SALVAGE_ONLY_MATERIAL = "SalvageOnlyMaterial";
     public const string INGAME_SAVE_BLOCKED_AT_NIGHT_STATE = "SaveBlockedAtNightState";
+    public const string INGAME_SAVE_BLOCKED_AT_NIGHT_CONTINUE_STATE = "SaveBlockedAtNightContinueState";
     public const string INGAME_SAVE_COMPLATE_STATE = "SaveComplateState";
     public const string INGAME_SAVE_FAIL_STATE = "SaveFailState";
     public const string INGAME_SAVE_STATE_UNKNOWN = "SaveStateUnknown";

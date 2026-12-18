@@ -92,7 +92,7 @@
   },
   {
     "Id": "DayCountShort",
-    "Description": "일차"
+    "Description": "[Number]일차"
   },
   ///
   {
