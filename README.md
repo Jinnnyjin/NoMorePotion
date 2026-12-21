@@ -23,6 +23,7 @@
 - [빌드 및 실행](#빌드-및-실행)
 - [개발 일정](#개발-일정)
 - [팀 구성 및 담당 역할](#팀-구성-및-담당-역할)
+- [문서](#문서)
 
 ---
 
@@ -43,13 +44,17 @@ NoMorePotion은 **생존, 채집, 전투를 전부 포션 하나로 해결하는
 | 플레이 모드 | 싱글 / 최대 5인 온라인 멀티플레이 |
 | 엔진 | Unity 6000.3 |
 | 레퍼런스 | 발헤임, 돈스타브 투게더 |
-| 개발 기간 | 2026.11.02 ~ 2026.12 (CBT 11.12 · OBT 11.27 · 최종 발표 12.08) |
+| 개발 기간 | 2026.11.02 ~ 2026.12.04 (CBT 11.12 · OBT 11.27 · 최종 발표 12.08) |
 | 개발 인원 | 개발 4인 |
 | 배포 | [itch.io 상점 링크](https://devel-rocket.itch.io/nomorepotion) |
 
 ---
 
 ## 스크린샷 및 플레이 영상
+
+### 플레이 영상 (1분)
+
+<a href="https://youtu.be/lpqhrr2Qu8g"><img src="https://img.youtube.com/vi/lpqhrr2Qu8g/maxresdefault.jpg" width="640" alt="NoMorePotion 플레이 영상"></a>
 
 ### 함정 포션
 
@@ -87,16 +92,6 @@ NoMorePotion은 **생존, 채집, 전투를 전부 포션 하나로 해결하는
 | :---: | :---: |
 | <img src="Docs/Readme/tool-view.png" width="100%" alt="아이템 데이터 관리자 SO 조회"> | <img src="Docs/Readme/tool-create.png" width="100%" alt="아이템 데이터 관리자 SO 생성"> |
 | 기획 시트의 효과 문장이 효과 모듈로 자동 변환된 결과 | 종류를 고르면 ID가 채워지고 `{ID}.asset`으로 저장 |
-
-### 추가 예정
-
-| 밤 웨이브 방어 | 지역 보스 전투 |
-| :---: | :---: |
-| [스크린샷 추가 예정] | [스크린샷 추가 예정] |
-
-**트레일러:**
-
-[![NoMorePotion 트레일러](https://img.youtube.com/vi/JrN0puRmUKM/maxresdefault.jpg)](https://youtu.be/JrN0puRmUKM)
 
 ---
 
@@ -165,7 +160,7 @@ NoMorePotion은 **생존, 채집, 전투를 전부 포션 하나로 해결하는
 | 포션 및 전투 판정 | 폭발은 모든 기기에서 재생, 효과는 상태의 주인이 적용 (내 플레이어는 각 기기, 몬스터·월드 오브젝트는 방장) |
 | 월드 오브젝트 배치 | 방장이 정한 시드 하나로 모든 기기가 같은 배치를 계산 (위치는 보내지 않음) |
 | 몬스터·웨이브 | 방장이 생성과 판정을 맡고 결과를 동기화 |
-| 접속 종료 및 예외 처리 | [추가 예정] |
+| 접속 종료 및 예외 처리 | 플레이어가 나가면 방장이 그 사람의 개인 인벤토리를 시체 상자로 남김. 방장이 나가면 새 방장이 밤 웨이브 재예약, 몬스터 AI 재시작, 마왕성 투표·부활 대기를 이어받음 |
 
 ### 코어 루프
 
@@ -192,6 +187,7 @@ NoMorePotion은 **생존, 채집, 전투를 전부 포션 하나로 해결하는
 | `1` ~ `0` | 퀵슬롯 |
 | `Space` | 점프 |
 | `Left Shift` | 구르기 |
+| `Alt` (누르는 동안) | 마우스 커서 보이기 |
 | `Esc` | 메뉴 |
 
 ---
@@ -204,13 +200,16 @@ NoMorePotion은 **생존, 채집, 전투를 전부 포션 하나로 해결하는
 | 게임 엔진 | Unity 6000.3.6f1 |
 | 렌더링 | Universal Render Pipeline 17.3.0 |
 | 입력 | Unity Input System 1.18.0 |
+| 카메라 · 길찾기 | Cinemachine 3.1.7, AI Navigation(NavMesh) 2.0.9 |
 | 네트워크 | Photon PUN 2 |
 | 인증 · 랭킹 | Firebase Authentication, Firebase 랭킹 저장 |
 | 비동기 · 반응형 | UniTask, R3 |
 | 데이터 관리 | ScriptableObject + Odin Inspector, 기획 시트(CSV) → SO 일괄 생성 에디터 툴 |
 | 저장 및 불러오기 | 슬롯 3개, 로컬 JSON (Newtonsoft.Json) |
 | 연출 | Feel (MMFeedbacks), DOTween |
-| 개발 및 협업 도구 | Git · GitHub, Google Sheets(기획서), Notion |
+| 다국어 | Unity Localization 1.5.14 |
+| 빌드 | Jenkins CI/CD |
+| 개발 및 협업 도구 | Git · GitHub, Google Sheets(기획서·데이터), Notion(회의록·일정), Discord |
 
 ---
 
@@ -251,10 +250,11 @@ NoMorePotion은 **생존, 채집, 전투를 전부 포션 하나로 해결하는
 
 ### 실행
 
-- 코드는 `dev` 브랜치에 있습니다.
+- 최신 코드는 `main` 브랜치에 있습니다.
 - 시작 씬: `Assets/Scenes/OutGameScene.unity` (타이틀·로비) → `MainScene`(게임) · `GuideScene`(튜토리얼)
 - 에디터에서는 `OutGameScene`을 열고 Play를 누릅니다. 싱글은 오프라인 모드로, 멀티는 방을 만들거나 들어가서 시작합니다.
-- 실행 파일 및 다운로드: itch.io 배포 예정 [링크 추가 예정]
+- 실행 파일 및 다운로드: [itch.io](https://devel-rocket.itch.io/nomorepotion)
+- 테스트 도구(디버그 패널, 인벤토리 지급)는 [팀 매뉴얼](Docs/TeamManual.md#테스트-도구)에 정리했습니다.
 
 ---
 
@@ -265,7 +265,7 @@ NoMorePotion은 **생존, 채집, 전투를 전부 포션 하나로 해결하는
 | 2026.11.02 | 컨셉 발표 | 완료 |
 | 2026.11.12 | CBT · 코어 루프 완성 | 오프라인 싱글 빌드 제출 |
 | 2026.11.27 | OBT · 기능 추가 및 폴리싱 | 온라인 멀티플레이 빌드 제출 |
-| 2026.12.08 | 최종 발표회 · 버그 수정 및 발표 준비 | 진행 중, itch.io 배포 예정 |
+| 2026.12.08 | 최종 발표회 · 버그 수정 및 발표 준비 | 발표 완료, itch.io 배포 |
 
 ---
 
@@ -273,9 +273,15 @@ NoMorePotion은 **생존, 채집, 전투를 전부 포션 하나로 해결하는
 
 | 이름 (GitHub) | 역할 | 담당 기능 |
 | --- | --- | --- |
-| Wanghyesung | 플레이어 · 포션 사용 | [추가 예정] |
-| Jinnnyjin | 게임 흐름 · 월드 | [추가 예정] |
-| RGovernment | 몬스터 · UI | [추가 예정] |
+| Wanghyesung | 플레이어 · 포션 사용 | 플레이어 조작(FSM)·입력·카메라, 포션 투척·마시기, 부활, 튜토리얼, 상호작용 아웃라인, 빌드 자동화(Jenkins) |
+| Jinnnyjin | 게임 흐름 · 월드 | 타이틀·로비·방(아웃게임 UI), 세션 흐름, 낮/밤 시간, 밤 웨이브, 저장·불러오기, 랭킹, 오브젝트 풀, 마왕성 이동, 인게임 알림·채팅·미니맵 |
+| RGovernment | 몬스터 · UI | 몬스터 AI·전투·보스, 수정구슬, 인벤토리·조합·툴팁 UI, 다국어 텍스트 데이터 |
 | Enzeun | 기획 · 데이터 · 포션 · 동기화 | 함정 포션 기획, 데이터 툴, 포션 조합·폭발, 생존 상태·환경, 버프/디버프, 인벤토리·월드 오브젝트 동기화 |
 
-> 각 팀원의 담당 기능은 본인이 직접 채워 주세요.
+> 담당 기능은 커밋 기록 기준으로 채웠습니다.
+
+---
+
+## 문서
+
+- [팀 매뉴얼](Docs/TeamManual.md) — 실행 방법, 폴더 구조, 기능별 코드 위치, 공용 시스템 사용법, 네트워크 규칙, 협업 방식
